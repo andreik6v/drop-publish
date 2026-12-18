@@ -1,0 +1,26 @@
+name: Publish to Simplenet Drop
+description: Publish static build output to a Simplenet Drop site using GitHub Actions OIDC.
+
+inputs:
+  link:
+    description: Connection ID from the workflow file in your Drop dashboard (16 hexadecimal characters). Not a secret.
+    required: true
+  directory:
+    description: Path to the built static site directory to publish.
+    required: true
+  server:
+    description: Simplenet Drop server base URL.
+    required: false
+    default: https://drop.simplenet.ro
+
+outputs:
+  state:
+    description: Final run state reported by Simplenet Drop.
+  url:
+    description: Live site URL, or preview URL while awaiting first-run confirmation.
+
+runs:
+  using: node24
+  main: index.mjs
+  post: index.mjs
+  post-if: always()
